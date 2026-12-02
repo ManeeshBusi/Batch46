@@ -1,6 +1,7 @@
 {
   "images" : [
     {
+      "filename" : "plus_PNG72.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
@@ -12,6 +13,7 @@
           "value" : "dark"
         }
       ],
+      "filename" : "plus_PNG72 1.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
@@ -23,6 +25,7 @@
           "value" : "tinted"
         }
       ],
+      "filename" : "plus_PNG72 2.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
