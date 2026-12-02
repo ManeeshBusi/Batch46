@@ -9,21 +9,60 @@ import UIKit
 
 class TipCalculatorViewController: UIViewController {
 
+    @IBOutlet weak var billTextField: UITextField!
+    @IBOutlet weak var tipSegment: UISegmentedControl!
+    @IBOutlet weak var errorLabel: UILabel!
+
+    var tip = 0.0
+    var total = 0.0
+    
+    @objc func dismissKeyboard() {
+        view.endEditing(true)
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
-    }
-    
+        errorLabel.text = ""
+        tipSegment.selectedSegmentIndex = 1
+        
+        let tapGesture = UITapGestureRecognizer(
+            target: self,
+            action: #selector(dismissKeyboard)
+        )
 
-    /*
-    // MARK: - Navigation
+        tapGesture.cancelsTouchesInView = false
 
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+        view.addGestureRecognizer(tapGesture)
     }
-    */
+
+    @IBAction func calculateTapped(_ sender: UIButton) {
+
+        let text = billTextField.text ?? ""
+
+        guard let bill = Double(text), bill.isFinite, bill > 0 else {
+            errorLabel.text = "Enter a valid bill amount"
+            return
+        }
+
+        let percentages = [0.10, 0.15, 0.20]
+        let percentage = percentages[tipSegment.selectedSegmentIndex]
+
+        let tip = bill * percentage
+        let total = bill + tip
+
+        if let resultVC = storyboard?
+            .instantiateViewController(withIdentifier: "ResultView")
+            as? ResultViewController {
+
+            resultVC.tip = tip
+            resultVC.total = total
+
+            navigationController?.pushViewController(
+                resultVC,
+                animated: true
+            )
+        }
+    }
 
 }
